@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Cloud — Color Palette</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --blood-cloud-1: #0A0000; /* Abyss        */
+      --blood-cloud-2: #2B0005; /* Void Red     */
+      --blood-cloud-3: #5C0A10; /* Dark Crimson */
+      --blood-cloud-4: #8B0000; /* Blood Red    */
+      --blood-cloud-5: #B81020; /* Deep Scarlet */
+      --blood-cloud-6: #D42030; /* Scarlet      */
+      --blood-cloud-7: #C03040; /* Ember Rose   */
+      --blood-cloud-8: #983050; /* Dusk Maroon  */
+      --blood-cloud-9: #E87050; /* Fire Glow    */
+      --blood-cloud-10: #F5C090; /* Hot Horizon  */
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0A0000;
+      color: #F5C090;
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    /* ─── Card Container ─── */
+    .palette-card {
+      background: #140003;
+      border: 0.5px solid #5C0A1044;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* ─── Header ─── */
+    .palette-header {
+      margin-bottom: 2rem;
+    }
+
+    .palette-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #D42030;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .palette-header h1 em {
+      font-style: italic;
+      color: #F5C090;
+    }
+
+    .palette-header p {
+      font-size: 10px;
+      color: #983050;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ─── Gradient Preview Bar ─── */
+    .preview-bar {
+      width: 100%;
+      height: 72px;
+      border-radius: 12px;
+      background: linear-gradient(
+        90deg,
+        #0A0000 0%,
+        #2B0005 12%,
+        #5C0A10 24%,
+        #8B0000 34%,
+        #B81020 44%,
+        #D42030 54%,
+        #C03040 64%,
+        #983050 74%,
+        #E87050 86%,
+        #F5C090 100%
+      );
+      margin-bottom: 2rem;
+    }
+
+    /* ─── Swatch Grid ─── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    /* ─── Single Swatch ─── */
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 0.5px solid #5C0A1044;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .swatch:hover {
+      transform: translateY(-4px);
+      border-color: #D4203066;
+    }
+
+    .swatch-color {
+      height: 68px;
+      width: 100%;
+    }
+
+    .swatch-info {
+      background: #1E0008;
+      padding: 8px 9px 10px;
+    }
+
+    .swatch-hex {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #F5C090;
+    }
+
+    .swatch-name {
+      display: block;
+      font-size: 9.5px;
+      color: #983050;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ─── CSS Code Block ─── */
+    .code-block {
+      background: #0A0000;
+      border: 0.5px solid #5C0A1066;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .code-label {
+      font-size: 9px;
+      color: #983050;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .code-block pre {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #F5C090;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .code-block pre .comment {
+      color: #5C0A10;
+    }
+
+    .code-block pre .var-name {
+      color: #C03040;
+    }
+
+    .code-block pre .var-value {
+      color: #E87050;
+    }
+
+    /* ─── Copy Button ─── */
+    .copy-btn {
+      margin-top: 14px;
+      border: 0.5px solid #5C0A1088;
+      background: transparent;
+      border-radius: 7px;
+      padding: 7px 18px;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: #F5C090;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: #2B0005;
+      border-color: #D42030;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 560px) {
+  body {
+    align-items: flex-start;
+    padding: 1.25rem 0.875rem;
+  }
+
+  .palette-card {
+    border-radius: 14px;
+    padding: 1.5rem 1rem;
+    max-width: 100%;
+  }
+
+  .palette-header {
+    margin-bottom: 1.35rem;
+  }
+
+  .palette-header h1 {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .palette-header p {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .preview-bar {
+    height: 52px;
+    border-radius: 10px;
+    margin-bottom: 1.35rem;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 1.35rem;
+  }
+
+  .swatch {
+    border-radius: 9px;
+  }
+
+  .swatch:hover {
+    transform: translateY(-2px);
+  }
+
+  .swatch-color {
+    height: 58px;
+  }
+
+  .swatch-info {
+    padding: 7px 8px 9px;
+  }
+
+  .swatch-hex {
+    font-size: 10px;
+  }
+
+  .swatch-name {
+    font-size: 9px;
+  }
+
+  .code-block {
+    border-radius: 10px;
+    padding: 1rem;
+  }
+
+  .code-label {
+    font-size: 8.5px;
+    margin-bottom: 10px;
+  }
+
+  .code-block pre {
+    font-size: 10px;
+    line-height: 1.75;
+    max-width: 100%;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 9px 12px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="palette-card">
+
+    <!-- Header -->
+    <div class="palette-header">
+      <h1>Blood <em>Cloud</em></h1>
+      <p>Color Palette &mdash; 10 warna</p>
+    </div>
+
+    <!-- Gradient Preview -->
+    <div class="preview-bar"></div>
+
+    <!-- Swatches -->
+    <div class="swatch-grid" id="swatchGrid"></div>
+
+    <!-- CSS Code -->
+    <div class="code-block">
+      <div class="code-label">CSS Variables</div>
+      <pre id="codeOutput"></pre>
+      <button class="copy-btn" id="copyBtn" onclick="copyCSS()">copy CSS ↗</button>
+    </div>
+
+  </div>
+
+  <script>
+    const colors = [
+      { hex: "#0A0000", name: "Abyss" },
+      { hex: "#2B0005", name: "Void Red" },
+      { hex: "#5C0A10", name: "Dark Crimson" },
+      { hex: "#8B0000", name: "Blood Red" },
+      { hex: "#B81020", name: "Deep Scarlet" },
+      { hex: "#D42030", name: "Scarlet" },
+      { hex: "#C03040", name: "Ember Rose" },
+      { hex: "#983050", name: "Dusk Maroon" },
+      { hex: "#E87050", name: "Fire Glow" },
+      { hex: "#F5C090", name: "Hot Horizon" }
+    ];
+
+    /* ── Render swatches ── */
+    const grid = document.getElementById('swatchGrid');
+    colors.forEach((c, i) => {
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.title = 'Klik untuk copy ' + c.hex;
+      el.innerHTML = `
+        <div class="swatch-color" style="background:${c.hex}"></div>
+        <div class="swatch-info">
+          <span class="swatch-hex">${c.hex}</span>
+          <span class="swatch-name" id="name-${i}">${c.name}</span>
+        </div>
+      `;
+      el.addEventListener('click', () => {
+        navigator.clipboard.writeText(c.hex).then(() => {
+          const nameEl = document.getElementById('name-' + i);
+          const orig = nameEl.textContent;
+          nameEl.textContent = '✓ copied!';
+          nameEl.style.color = '#E87050';
+          setTimeout(() => {
+            nameEl.textContent = orig;
+            nameEl.style.color = '';
+          }, 1500);
+        });
+      });
+      grid.appendChild(el);
+    });
+
+    /* ── Render CSS code ── */
+    const cssLines = colors.map((c, i) =>
+      `  --blood-cloud-${i + 1}: ${c.hex}; /* ${c.name} */`
+    ).join('\n');
+    const cssText = `:root {\n${cssLines}\n}`;
+    document.getElementById('codeOutput').textContent = cssText;
+
+    /* ── Copy all CSS ── */
+    function copyCSS() {
+      navigator.clipboard.writeText(cssText).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✓ tersalin!';
+        setTimeout(() => btn.textContent = 'copy CSS ↗', 1800);
+      });
+    }
+  </script>
+
+</body>
+</html>
